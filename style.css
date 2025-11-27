@@ -1,0 +1,153 @@
+/* --- CYBERPUNK THEME V2 --- */
+:root {
+    --neon-green: #39ff14;
+    --neon-pink: #ff007f;
+    --neon-blue: #00f7ff;
+    --bg-dark: #050505;
+    --terminal-font: 'Courier New', monospace;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--neon-green);
+    font-family: var(--terminal-font);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ФОН МАТРИЦА */
+canvas#matrix-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1; /* На заднем плане */
+}
+
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ГЛАВНЫЙ ЭФФЕКТ СТЕКЛА */
+.glass-panel {
+    background: rgba(0, 20, 0, 0.6); /* Полупрозрачный черный */
+    backdrop-filter: blur(5px);      /* Размытие фона */
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+h1.glitch {
+    font-size: 3rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-blue);
+    animation: glitch 2s infinite alternate;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* СЕТКА 3x3 */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+    position: relative;
+}
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+}
+
+.crypto-card.green { border-bottom: 3px solid var(--neon-green); }
+.crypto-card.red { border-bottom: 3px solid var(--neon-pink); }
+
+.coin-price { font-size: 1.4rem; color: #fff; text-shadow: 0 0 5px var(--neon-blue); }
+.f-val { font-weight: bold; color: var(--neon-green); }
+
+/* БЕГУЩАЯ СТРОКА */
+.crypto-bar {
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid var(--neon-green);
+    padding: 10px;
+    color: var(--neon-green);
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+}
+
+/* АНАЛИТИК И ПОЛИТИКА */
+.analyst-output, .policy-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.policy-text p { margin: 5px 0; }
+.policy-text b { color: var(--neon-pink); }
+
+.chat-header {
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--neon-blue);
+}
+
+/* КНОПКА */
+.telegram-btn {
+    display: block;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--neon-green);
+    padding: 20px;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 40px;
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.telegram-btn:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 30px var(--neon-green);
+}
+
+/* АНИМАЦИИ */
+@keyframes glitch {
+    0% { text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-blue); }
+    100% { text-shadow: -2px -2px var(--neon-pink), 2px 2px var(--neon-blue); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.blink { animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
